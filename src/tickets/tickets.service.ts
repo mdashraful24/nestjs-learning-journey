@@ -76,10 +76,22 @@ export class TicketsService {
         const ticket = this.findOne(id);
 
         if(ticket.status === 'closed') {
-            throw new BadRequestException(`Ticket is closed and cannot be updated`);
+            throw new BadRequestException("Ticket is closed and cannot be updated");
         }
 
         Object.assign(ticket, UpdateTicketDto);
+
+        return ticket;
+    }
+
+    closeTicket(id: number){
+        const ticket = this.findOne(id);
+
+        if(ticket.status === "closed"){
+            throw new BadRequestException("Ticket is already closed");
+        }
+
+        ticket.status = "closed";
 
         return ticket;
     }
